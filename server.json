@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-linkedin-ads",
+  "title": "MCP for LinkedIn ads (LinkedIn Marketing API)",
+  "description": "LinkedIn ad accounts in AI agents: reports, campaigns, pause/activate and budgets with confirmation.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-linkedin-ads",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_linkedin_ads"
+    }
+  ]
+}

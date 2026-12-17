@@ -1,0 +1,37 @@
+# Smithery configuration for MCP for LinkedIn ads
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_linkedin_ads
+
+name: mcp-for-linkedin-ads
+displayName: "MCP for LinkedIn ads"
+description: >
+  Traga as suas contas de anúncio do LinkedIn para o Claude, ChatGPT, Cursor ou o seu agente pela Marketing API oficial do LinkedIn, entrando com o login do próprio LinkedIn (sem senha na mcp.ai). O agente lê grupos, campanhas e anúncios, traz impressões, cliques, custo, conversões no site, leads de formulário, engajamento e visualizações de vídeo de qualquer período, pausa ou ativa e muda o orçamento diário ou total. Toda mudança mostra uma prévia e só roda depois da sua confirmação. **O acesso abre por lista de espera** em [mcp.ai/linkedin_ads](https://mcp.ai/linkedin_ads) enquanto testamos com as primeiras contas de anúncio.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-linkedin-ads
+repository: https://github.com/mcp-dir/mcp-for-linkedin-ads
+
+tags:
+  - linkedin-ads
+  - linkedin-marketing-api
+  - advertising
+  - ads-reporting
+  - b2b-marketing
+  - lead-generation
+  - paid-media
+  - brazil
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_linkedin_ads
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_linkedin_ads/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
